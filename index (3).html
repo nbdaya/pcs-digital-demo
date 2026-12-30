@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCS Digital | Painel demonstrativo</title>
+<style>
+:root{--navy:#142b43;--navy2:#203e59;--teal:#168b83;--teal2:#36aaa0;--gold:#c99a3c;--ink:#263746;--muted:#71808d;--line:#e4eaf0;--bg:#f4f7f9;--white:#fff;--green:#198754;--amber:#b7791f;--blue:#356eaa;--shadow:0 10px 30px rgba(20,43,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}
+.app{display:flex;min-height:100vh}.sidebar{width:246px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 30px}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#1ca69a,#0e6c70);display:grid;place-items:center;font-weight:800;font-size:19px}.brand strong{display:block;font-size:16px}.brand small{color:#a9bdca;font-size:10px;letter-spacing:1.4px}
+.nav-label{font-size:10px;color:#8fa8b9;letter-spacing:1.5px;padding:12px 11px 8px}.nav a{display:flex;align-items:center;gap:12px;color:#d4e0e8;text-decoration:none;padding:12px 13px;border-radius:9px;font-size:13px;margin:3px 0}.nav a.active,.nav a:hover{background:#2b5069;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}
+.side-note{margin-top:auto;border:1px solid #36546b;background:#1b3852;border-radius:12px;padding:14px;font-size:11px;line-height:1.5;color:#c4d4df}.side-note b{display:block;color:white;font-size:12px;margin-bottom:5px}
+.main{flex:1;min-width:0;padding:27px 34px 38px;max-width:1600px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:23px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--teal);font-weight:750;text-transform:uppercase}h1{font-size:27px;margin:6px 0 5px;color:var(--navy);letter-spacing:-.5px}.subtitle{color:var(--muted);font-size:13px}
+.user{display:flex;align-items:center;gap:10px;font-size:12px;color:#4d5e6b}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#e7efef;color:#276b68;font-weight:750}.demo{background:#fff7e7;border:1px solid #f0dfb8;color:#88651d;border-radius:7px;padding:7px 10px;font-size:10px;font-weight:750;letter-spacing:.5px}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 13px;border-radius:8px;font-size:12px;font-weight:650;cursor:pointer}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn:hover{filter:brightness(.97)}
+.period-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow);margin-bottom:17px}.period-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.period-head b{font-size:13px;color:var(--navy)}.period-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;color:var(--muted);font-weight:700}.field select,.field input{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);font-size:12px;min-width:145px}.period-hint{font-size:10px;color:var(--muted);margin-left:auto;align-self:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:17px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 18px;box-shadow:var(--shadow)}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{width:30px;height:30px;border-radius:9px;background:#edf4f5;display:grid;place-items:center;color:var(--teal);font-size:15px}.metric strong{display:block;font-size:27px;color:var(--navy);margin:10px 0 4px;letter-spacing:-.5px}.metric small{font-size:10px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px;margin-bottom:17px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:15px;color:var(--navy);margin:0}.panel p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.content-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:17px}.chart{height:170px;display:flex;align-items:end;gap:13px;padding:13px 12px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(34px,70%);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#37aaa0,#177f79);min-height:4px}.bar.gold{background:linear-gradient(180deg,#e3bd70,#bd8d32)}.bar-label{font-size:10px;color:var(--muted);padding-bottom:8px}.chart-legend{display:flex;gap:15px;font-size:10px;color:var(--muted);margin-top:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--teal)}.dot.gold{background:var(--gold)}
+.progress-row{margin:17px 0}.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.progress-label span:last-child{font-weight:700;color:var(--navy)}.track{height:8px;border-radius:10px;background:#edf1f4;overflow:hidden}.fill{height:100%;border-radius:10px;background:var(--teal)}.fill.gold{background:var(--gold)}.fill.blue{background:#5d8fbd}
+.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);font-size:11px;min-width:155px}.filters input{flex:1;min-width:190px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:10px;color:#80909c;font-weight:700;letter-spacing:.5px;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #edf1f4;font-size:11px}tbody tr:hover{background:#f9fbfc}.pcs-id{font-weight:750;color:var(--navy)}.muted{color:var(--muted)}.status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.status.ok{background:#e8f5ee;color:#187449}.status.pending{background:#fff4df;color:#946515}.status.review{background:#eaf1f9;color:#386b9c}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.link{border:0;background:none;color:var(--teal);font-weight:700;font-size:11px;cursor:pointer}
+.foot{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;padding:7px 2px}.activity{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f4}.activity:last-child{border:0}.activity-icon{width:28px;height:28px;border-radius:8px;background:#e7f4f1;color:var(--teal);display:grid;place-items:center;flex-shrink:0}.activity b{display:block;font-size:11px;color:var(--ink);margin-bottom:3px}.activity small{font-size:10px;color:var(--muted)}
+.notice{display:flex;gap:10px;background:#f1f7f7;border:1px solid #d9eae8;border-radius:9px;padding:12px;margin-top:13px;font-size:10px;color:#46656a;line-height:1.5}.modal-bg{display:none;position:fixed;inset:0;background:rgba(13,30,45,.45);z-index:10;align-items:center;justify-content:center;padding:20px}.modal-bg.open{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:14px;padding:23px;box-shadow:0 20px 60px #0d1e2d44}.modal h3{margin:0 0 6px;color:var(--navy);font-size:18px}.modal .close{float:right;border:0;background:#eef2f5;border-radius:7px;padding:5px 9px;cursor:pointer}.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.detail div{background:#f5f8fa;padding:11px;border-radius:8px}.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail b{font-size:12px}
+@media(max-width:1000px){.sidebar{width:205px}.main{padding:22px}.grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}@media(max-width:650px){.sidebar{display:none}.main{padding:18px 13px}.topbar{align-items:flex-start;flex-direction:column}.grid{gap:9px}.metric{padding:13px}.metric strong{font-size:23px}.panel{padding:13px}h1{font-size:23px}.period-hint{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">P</div><div><strong>PCS Digital</strong><small>GESTÃO E ACOMPANHAMENTO</small></div></div>
+ <div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
+  <a class="active" href="#visao"><span class="ico">▦</span>Visão geral</a><a href="#processos"><span class="ico">▤</span>Controle de PCS</a><a href="#comprovacao"><span class="ico">◷</span>Comprovação</a><a href="#relatorios"><span class="ico">▥</span>Relatórios</a>
+ </nav>
+ <div class="nav-label">GESTÃO</div><nav class="nav"><a href="#historico"><span class="ico">↺</span>Histórico de atividades</a><a href="#documentos"><span class="ico">▧</span>Documentos</a></nav>
+ <div class="side-note"><b>Ambiente demonstrativo</b>Dados fictícios para ilustrar o potencial de um fluxo automatizado. Nenhuma integração real está ativa.</div>
+</aside>
+<main class="main">
+<header class="topbar" id="visao"><div><div class="eyebrow">Painel de acompanhamento</div><h1>Visão geral das PCS</h1><div class="subtitle">Acompanhamento centralizado de recebimento, análise e comprovação.</div></div><div class="user"><span class="demo">DEMONSTRAÇÃO</span><div class="avatar">GP</div><div><b>Gestão de PCS</b><br><span class="muted">Perfil demonstrativo</span></div></div></header>
+<div class="period-panel">
+ <div class="period-head"><b>Período de análise</b><span class="muted" style="font-size:10px">Selecione o mês e o ano para atualizar os indicadores</span></div>
+ <div class="period-controls">
+  <div class="field"><label for="month">Mês</label><select id="month"><option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option><option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option><option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option><option value="9" selected>Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option></select></div>
+  <div class="field"><label for="year">Ano</label><select id="year"><option>2024</option><option>2025</option><option>2026</option></select></div>
+  <button class="btn primary" onclick="applyPeriod()">Aplicar período</button>
+  <button class="btn" onclick="setCurrentPeriod()">Período mais recente</button>
+  <div class="period-hint" id="periodHint">Exibindo: Outubro de 2024</div>
+ </div>
+</div>
+<div class="actions"><button class="btn primary" onclick="toast('Demonstração: em uma versão integrada, este comando consultaria os novos e-mails recebidos.')">↻ Simular atualização</button><button class="btn" onclick="exportCSV()">⇩ Exportar registros do período</button><span class="muted" style="font-size:10px;margin-left:auto" id="updatedAt">Dados de demonstração</span></div>
+<section class="grid">
+ <div class="metric"><div class="metric-top">PCS recebidas no período <span class="metric-icon">✉</span></div><strong id="total">—</strong><small>Com base na data de recebimento</small></div>
+ <div class="metric"><div class="metric-top">Comprovação concluída <span class="metric-icon">✓</span></div><strong id="done">—</strong><small id="donePct">Do total recebido</small></div>
+ <div class="metric"><div class="metric-top">Pendentes <span class="metric-icon">◷</span></div><strong id="pending">—</strong><small>Demandam acompanhamento</small></div>
+ <div class="metric"><div class="metric-top">Em conferência <span class="metric-icon">⌕</span></div><strong id="review">—</strong><small>Validação documental necessária</small></div>
+</section>
+<section class="content-grid">
+ <div class="panel" id="relatorios"><div class="panel-head"><div><h2>Volume de PCS por mês</h2><p id="chartSubtitle">Distribuição mensal no ano selecionado</p></div><span class="muted" style="font-size:10px" id="chartYear">2024</span></div><div class="chart" id="chart"></div><div class="chart-legend"><span><i class="dot"></i>PCS recebidas</span><span><i class="dot gold"></i>Mês selecionado</span></div></div>
+ <div class="panel" id="comprovacao"><div class="panel-head"><div><h2>Situação das comprovações</h2><p>Distribuição dos registros no período</p></div></div><div class="progress-row"><div class="progress-label"><span>Concluídas</span><span id="doneBarLabel">—</span></div><div class="track"><div class="fill" id="doneBar" style="width:0%"></div></div></div><div class="progress-row"><div class="progress-label"><span>Pendentes</span><span id="pendingBarLabel">—</span></div><div class="track"><div class="fill gold" id="pendingBar" style="width:0%"></div></div></div><div class="progress-row"><div class="progress-label"><span>Em conferência</span><span id="reviewBarLabel">—</span></div><div class="track"><div class="fill blue" id="reviewBar" style="width:0%"></div></div></div><div class="notice"><span>ⓘ</span><span>Os indicadores são recalculados conforme o período selecionado. Em uma versão integrada, seriam atualizados a partir dos e-mails e registros do sistema.</span></div></div>
+</section>
+<section class="panel" id="processos"><div class="panel-head"><div><h2>Controle de PCS</h2><p>Consulta dos registros associados ao período selecionado</p></div></div><div class="filters" style="margin-bottom:13px"><input id="search" placeholder="Buscar PCS, nota fiscal ou fornecedor..." oninput="renderTable()"><select id="statusFilter" onchange="renderTable()"><option value="">Todas as situações</option><option value="Concluída">Concluída</option><option value="Pendente">Pendente</option><option value="Em conferência">Em conferência</option></select></div><div class="table-wrap"><table><thead><tr><th>IDENTIFICAÇÃO</th><th>RECEBIMENTO</th><th>NOTA FISCAL</th><th>FORNECEDOR</th><th>VALOR</th><th>SITUAÇÃO</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div class="foot"><span id="count">—</span><span>Registros fictícios para demonstração</span></div></section>
+<section class="content-grid"><div class="panel" id="historico"><div class="panel-head"><div><h2>Últimas movimentações</h2><p>Exemplo de trilha de acompanhamento</p></div></div><div id="activities"></div></div><div class="panel" id="documentos"><div class="panel-head"><div><h2>Como a automação apoiaria o processo</h2><p>Fluxo ilustrativo de ponta a ponta</p></div></div><div class="activity"><div class="activity-icon">1</div><div><b>Recebimento do e-mail</b><small>Identificação automática de mensagens com assunto padrão.</small></div></div><div class="activity"><div class="activity-icon">2</div><div><b>Leitura do documento</b><small>Extração inicial dos dados da nota fiscal em PDF.</small></div></div><div class="activity"><div class="activity-icon">3</div><div><b>Validação profissional</b><small>Conferência humana de divergências e informações críticas.</small></div></div><div class="activity"><div class="activity-icon">4</div><div><b>Painel atualizado</b><small>Indicadores e histórico disponíveis em um único ambiente.</small></div></div></div></section>
+<div class="foot"><span>PCS Digital · Protótipo conceitual</span><span>Versão demonstrativa · Sem conexão com sistemas institucionais</span></div>
+</main></div>
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><div class="eyebrow">Registro demonstrativo</div><h3 id="mTitle">Detalhes da PCS</h3><p class="muted" style="font-size:11px">Informações ilustrativas extraídas e organizadas para consulta.</p><div class="detail" id="mDetail"></div><div class="notice"><span>ⓘ</span><span>Em uma versão operacional, esta tela apresentaria também o documento original, os responsáveis pelas validações e o histórico completo de movimentações.</span></div></div></div>
+<div id="toast" style="position:fixed;bottom:22px;right:22px;background:#142b43;color:white;padding:12px 16px;border-radius:9px;font-size:11px;box-shadow:0 8px 25px #142b4344;display:none;max-width:340px;z-index:20"></div>
+<script>
+// Base fictícia de demonstração. Os registros abaixo não representam dados reais.
+const data = [];
+const monthNames=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const fullMonths=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const suppliers=['Alfa Serviços Ltda.','Beta Tecnologia S.A.','Gamma Suprimentos ME','Delta Manutenção Ltda.','Épsilon Comércio Ltda.','Zeta Consultoria Ltda.','Mar Azul Equipamentos'];
+const statuses=['Concluída','Pendente','Em conferência'];
+const values=[8450,12780,3260,6900,2175,9340,5180,11200,4875,7650,3890,14200,6250,2980,10150,5720,4430,8950,3310,6800];
+// Quantidades mensais definidas para que a demonstração permita consultar períodos históricos, inclusive outubro/2024.
+const monthlyCounts={
+  2024:[8,9,11,7,10,12,9,13,15,18,12,14],
+  2025:[10,12,9,13,11,14,12,15,16,13,17,15],
+  2026:[11,10,14,12,15,13,16,14,18,17,19,16]
+};
+let seq=1;
+for(const [yearStr,counts] of Object.entries(monthlyCounts)){
+ const year=Number(yearStr);
+ counts.forEach((count,month)=>{
+  for(let i=0;i<count;i++){
+   const day=1+((i*3+month*2)%27), hour=8+(i%9), minute=(i*7+13)%60;
+   const status=statuses[(i+month+year)%3];
+   data.push({
+    id:`PCS-${year}-${String(seq++).padStart(3,'0')}`,year,month,day,hour,minute,
+    nf:String(4500+seq),supplier:suppliers[(i+month)%suppliers.length],
+    value:values[(i*3+month)%values.length],status
+   });
+  }
+ });
+}
+let selectedYear=2024,selectedMonth=9;
+function formatMoney(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function inPeriod(r){return r.year===selectedYear&&r.month===selectedMonth;}
+function selectedRows(){return data.filter(inPeriod).sort((a,b)=>a.day-b.day||a.hour-b.hour);}
+function applyPeriod(){
+ selectedMonth=Number(document.getElementById('month').value);
+ selectedYear=Number(document.getElementById('year').value);
+ updateDashboard();
+}
+function setCurrentPeriod(){
+ selectedYear=2026;selectedMonth=11;
+ document.getElementById('year').value=String(selectedYear);
+ document.getElementById('month').value=String(selectedMonth);
+ updateDashboard();
+}
+function updateDashboard(){
+ const rows=selectedRows(),total=rows.length;
+ const done=rows.filter(r=>r.status==='Concluída').length;
+ const pending=rows.filter(r=>r.status==='Pendente').length;
+ const review=rows.filter(r=>r.status==='Em conferência').length;
+ document.getElementById('periodHint').textContent=`Exibindo: ${fullMonths[selectedMonth]} de ${selectedYear}`;
+ document.getElementById('total').textContent=total;
+ document.getElementById('done').textContent=done;
+ document.getElementById('pending').textContent=pending;
+ document.getElementById('review').textContent=review;
+ document.getElementById('donePct').textContent=`${total?((done/total)*100).toFixed(1).replace('.',','):0}% do total recebido`;
+ const pct=n=>total?(n/total*100):0;
+ [['done',done],['pending',pending],['review',review]].forEach(([key,n])=>{
+  document.getElementById(key+'Bar').style.width=pct(n)+'%';
+  document.getElementById(key+'BarLabel').textContent=`${n} · ${pct(n).toFixed(1).replace('.',',')}%`;
+ });
+ document.getElementById('chartYear').textContent=selectedYear;
+ document.getElementById('chartSubtitle').textContent=`Volume mensal de PCS recebidas em ${selectedYear}`;
+ renderChart();renderTable();renderActivities(rows);
+}
+function renderChart(){
+ const counts=monthlyCounts[selectedYear]||Array(12).fill(0);
+ const max=Math.max(...counts,1);
+ document.getElementById('chart').innerHTML=counts.map((n,i)=>{
+  const h=Math.max(4,n/max*125);
+  return `<div class="bar-wrap" title="${fullMonths[i]}: ${n} PCS"><div class="bar ${i===selectedMonth?'gold':''}" style="height:${h}px"></div><span class="bar-label">${monthNames[i]}</span></div>`;
+ }).join('');
+}
+function statusClass(s){return s==='Concluída'?'ok':s==='Pendente'?'pending':'review';}
+function renderTable(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const st=document.getElementById('statusFilter').value;
+ const rows=selectedRows().filter(r=>(!st||r.status===st)&&(!q||`${r.id} ${r.nf} ${r.supplier}`.toLowerCase().includes(q)));
+ document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td class="pcs-id">${r.id}</td><td>${String(r.day).padStart(2,'0')}/${String(r.month+1).padStart(2,'0')}/${r.year} · ${String(r.hour).padStart(2,'0')}:${String(r.minute).padStart(2,'0')}</td><td>NF ${r.nf}</td><td>${r.supplier}</td><td>${formatMoney(r.value)}</td><td><span class="status ${statusClass(r.status)}">${r.status}</span></td><td><button class="link" onclick="details('${r.id}','${String(r.day).padStart(2,'0')}/${String(r.month+1).padStart(2,'0')}/${r.year} às ${String(r.hour).padStart(2,'0')}:${String(r.minute).padStart(2,'0')}','${r.nf}','${r.supplier}','${formatMoney(r.value)}','${r.status}')">Detalhes</button></td></tr>`).join('');
+ document.getElementById('count').textContent=`Exibindo ${rows.length} de ${selectedRows().length} PCS no período`;
+}
+function renderActivities(rows){
+ const recent=[...rows].sort((a,b)=>b.day-a.day||b.hour-a.hour).slice(0,3);
+ document.getElementById('activities').innerHTML=recent.length?recent.map((r,i)=>`<div class="activity"><div class="activity-icon">${i===0?'✉':i===1?'▤':'✓'}</div><div><b>${i===0?'E-mail PCS identificado':i===1?'Dados da nota fiscal extraídos':'Registro encaminhado para acompanhamento'}</b><small>${r.id} · ${String(r.day).padStart(2,'0')}/${String(r.month+1).padStart(2,'0')}/${r.year} · ${r.status}</small></div></div>`).join(''):'<p class="muted">Não há movimentações para o período selecionado.</p>';
+}
+function details(id,date,nf,supplier,value,status){
+ document.getElementById('mTitle').innerText=id;
+ document.getElementById('mDetail').innerHTML=[['Recebimento',date],['Nota fiscal',nf],['Fornecedor',supplier],['Valor',value],['Situação',status],['Origem','E-mail com assunto PCS']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+ document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3200)}
+function exportCSV(){
+ const rows=selectedRows();
+ const header=['ID PCS','Data recebimento','Hora recebimento','Nota fiscal','Fornecedor','Valor','Situação'];
+ const body=rows.map(r=>[r.id,`${String(r.day).padStart(2,'0')}/${String(r.month+1).padStart(2,'0')}/${r.year}`,`${String(r.hour).padStart(2,'0')}:${String(r.minute).padStart(2,'0')}`,r.nf,r.supplier,r.value.toFixed(2).replace('.',','),r.status]);
+ const csv=[header,...body].map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(';')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`PCS_${selectedYear}_${String(selectedMonth+1).padStart(2,'0')}.csv`;a.click();URL.revokeObjectURL(url);
+}
+document.getElementById('year').value='2024';
+document.getElementById('month').value='9';
+updateDashboard();
+</script>
+</body></html>
